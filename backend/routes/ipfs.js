@@ -3,33 +3,64 @@ const multer = require("multer");
 const axios = require("axios");
 const FormData = require("form-data");
 const authMiddleware = require("../middleware/authMiddleware");
+const { verifyModelFile } = require("../services/modelVerification");
 
 const router = express.Router();
-const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 100 * 1024 * 1024 } });
+// 100MB file size limit
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 100 * 1024 * 1024 },
+});
+
+// Middleware to capture multer errors (e.g. file size exceeded)
+const handleUpload = (req, res, next) => {
+  upload.single("file")(req, res, (err) => {
+    if (err instanceof multer.MulterError) {
+      if (err.code === "LIMIT_FILE_SIZE") {
+        return res.status(400).json({ success: false, error: "File size exceeds the 100MB limit." });
+      }
+      return res.status(400).json({ success: false, error: `Upload error: ${err.message}` });
+    } else if (err) {
+      return res.status(400).json({ success: false, error: err.message });
+    }
+    next();
+  });
+};
 
 // POST /api/ipfs/upload — upload file to IPFS via Pinata
-router.post("/upload", authMiddleware, upload.single("file"), async (req, res) => {
+router.post("/upload", authMiddleware, handleUpload, async (req, res) => {
   try {
-    if (!req.file) return res.status(400).json({ error: "No file uploaded." });
+    if (!req.file) {
+      return res.status(400).json({ success: false, error: "No file uploaded." });
+    }
 
-    const PINATA_JWT = process.env.PINATA_JWT;
-    const isDemo = !PINATA_JWT || PINATA_JWT === "your_pinata_jwt_token_here";
-
-    if (isDemo) {
-      // Demo mode: return a realistic-looking mock CID
-      const mockHash = "Qm" + [...Array(44)].map(() => "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz123456789"[Math.floor(Math.random() * 58)]).join("");
-      console.log("⚠️  DEMO MODE: No Pinata JWT set. Returning mock IPFS hash.");
-      return res.json({
-        success: true,
-        ipfsHash: mockHash,
-        ipfsUrl: `https://gateway.pinata.cloud/ipfs/${mockHash}`,
-        demoMode: true,
-        fileName: req.file.originalname,
-        fileSize: req.file.size,
+    // Step 5: Security & Model File Validation
+    const verification = verifyModelFile(req.file);
+    if (verification.verificationStatus === "rejected") {
+      return res.status(422).json({
+        success: false,
+        error: `Model verification failed: ${verification.warnings.join(" ") || "Rejected format or security risk."}`,
+        verification,
       });
     }
 
-    // Real Pinata upload
+    const PINATA_JWT = process.env.PINATA_JWT ? process.env.PINATA_JWT.trim() : "";
+    const isMissingConfig =
+      !PINATA_JWT ||
+      PINATA_JWT === "your_pinata_jwt_token_here" ||
+      PINATA_JWT === "<pinata-jwt-for-real-ipfs>";
+
+    // Step 3: Check Pinata configuration — DO NOT generate a fake CID
+    if (isMissingConfig) {
+      console.warn("⚠️ IPFS upload rejected: PINATA_JWT is not configured.");
+      return res.status(503).json({
+        success: false,
+        error: "IPFS is not configured. Add PINATA_JWT to enable real IPFS uploads.",
+        code: "IPFS_NOT_CONFIGURED",
+      });
+    }
+
+    // Step 2: Real Pinata API Upload
     const formData = new FormData();
     formData.append("file", req.file.buffer, {
       filename: req.file.originalname,
@@ -47,19 +78,33 @@ router.post("/upload", authMiddleware, upload.single("file"), async (req, res) =
       }
     );
 
+    if (!response.data || !response.data.IpfsHash) {
+      return res.status(502).json({
+        success: false,
+        error: "IPFS upload failed. Invalid response from Pinata service.",
+      });
+    }
+
     const ipfsHash = response.data.IpfsHash;
     res.json({
       success: true,
       ipfsHash,
       ipfsUrl: `https://gateway.pinata.cloud/ipfs/${ipfsHash}`,
-      demoMode: false,
       fileName: req.file.originalname,
       fileSize: req.file.size,
+      verification,
     });
   } catch (err) {
-    console.error("IPFS upload error:", err.message);
-    res.status(500).json({ error: "Failed to upload file to IPFS." });
+    // Step 4: Handle Pinata upload failure without leaking secrets
+    console.error("IPFS Pinata Upload Failure:", err.response?.data?.error || err.message);
+    const status = err.response?.status || 502;
+    res.status(status).json({
+      success: false,
+      error: "IPFS upload failed. The model was not published.",
+      details: err.response?.data?.error?.details || err.message,
+    });
   }
 });
 
 module.exports = router;
+

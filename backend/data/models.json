@@ -1,172 +1,945 @@
 [
   {
-    "id": "demo-1",
+    "verificationStatus": "legacy",
+    "verificationScore": 0,
+    "modelHash": null,
+    "framework": "Unknown",
+    "modelFormat": "Unknown",
+    "verificationChecks": null,
+    "verificationWarnings": [],
+    "id": "m1",
     "name": "ResNet-50 Image Classifier",
-    "description": "A powerful image classification model trained on ImageNet with 50 layers. Achieves 76% top-1 accuracy. Perfect for object recognition tasks.",
+    "description": "High-performance image classification model pre-trained on ImageNet. Optimized for medical imaging diagnosis and generic object recognition with 92.5% top-5 accuracy.",
     "category": "Computer Vision",
-    "ipfsHash": "QmDemo1ResNet50ClassifierModel",
+    "ipfsHash": "QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco",
     "price": 0.05,
     "owner": {
-      "id": "demo-owner",
-      "username": "AIResearcher",
-      "email": "researcher@demo.com"
+      "id": "u1",
+      "username": "VisionLabs",
+      "email": "contact@visionlabs.ai"
     },
-    "txHash": null,
-    "contractModelId": null,
-    "purchases": [
-      "1777624233966"
-    ],
-    "createdAt": "2024-01-10T10:00:00.000Z",
-    "downloads": 143,
+    "downloads": 1240,
     "rating": "4.8",
+    "createdAt": "2024-01-15T10:00:00Z",
     "tags": [
       "CNN",
       "ImageNet",
-      "Classification"
-    ]
-  },
-  {
-    "id": "demo-2",
-    "name": "GPT-2 Fine-tuned (Medical)",
-    "description": "GPT-2 fine-tuned on medical literature for generating clinical summaries and answering medical queries. Great for healthcare NLP applications.",
-    "category": "NLP",
-    "ipfsHash": "QmDemo2GPT2MedicalFinetunedModel",
-    "price": 0.1,
-    "owner": {
-      "id": "demo-owner-2",
-      "username": "MedAI_Labs",
-      "email": "labs@demo.com"
+      "Diagnosis"
+    ],
+    "benchmarks": {
+      "accuracy": 92.5,
+      "latency": 45,
+      "mAP": 88.2
     },
-    "txHash": null,
-    "contractModelId": null,
-    "purchases": [],
-    "createdAt": "2024-01-15T14:30:00.000Z",
-    "downloads": 89,
-    "rating": "4.6",
-    "tags": [
-      "NLP",
-      "Healthcare",
-      "GPT-2"
-    ]
+    "architecture": "ResNet-50 (Residual Network)",
+    "license": "MIT",
+    "inputTypes": [
+      "Image"
+    ],
+    "outputTypes": [
+      "Classification"
+    ],
+    "contextWindow": 224,
+    "pricePerCall": 0.0001,
+    "purchases": []
   },
   {
-    "id": "demo-3",
-    "name": "YOLOv8 Object Detection",
-    "description": "State-of-the-art real-time object detection model. Can detect 80 classes at 60+ FPS. Optimized for edge deployment.",
-    "category": "Computer Vision",
-    "ipfsHash": "QmDemo3YOLOv8ObjectDetectionModel",
+    "verificationStatus": "legacy",
+    "verificationScore": 0,
+    "modelHash": null,
+    "framework": "Unknown",
+    "modelFormat": "Unknown",
+    "verificationChecks": null,
+    "verificationWarnings": [],
+    "id": "m2",
+    "name": "GPT-2 Medical Fine-tune",
+    "description": "Specialized language model fine-tuned on 2M+ medical journals and clinical notes. Excellent for summarizing patient records, generating discharge summaries, and clinical Q&A.",
+    "category": "NLP",
+    "ipfsHash": "QmYwAPJzvR6rBsh66f7fGL2U1qS6FfGL2U1qS6FfGL2U1",
+    "price": 0.12,
+    "owner": {
+      "id": "u2",
+      "username": "BioAI",
+      "email": "dev@bioai.com"
+    },
+    "downloads": 850,
+    "rating": "4.6",
+    "createdAt": "2024-02-10T14:30:00Z",
+    "tags": [
+      "Transformer",
+      "Healthcare",
+      "Summary"
+    ],
+    "benchmarks": {
+      "mmlu": 78.4,
+      "perplexity": 12.5,
+      "latency": 120
+    },
+    "architecture": "Transformer (GPT-2 Large)",
+    "license": "NeuralChain-Commercial",
+    "inputTypes": [
+      "Text"
+    ],
+    "outputTypes": [
+      "Text"
+    ],
+    "contextWindow": 1024,
+    "pricePerCall": 0.0005,
+    "purchases": []
+  },
+  {
+    "verificationStatus": "legacy",
+    "verificationScore": 0,
+    "modelHash": null,
+    "framework": "Unknown",
+    "modelFormat": "Unknown",
+    "verificationChecks": null,
+    "verificationWarnings": [],
+    "id": "m3",
+    "name": "Stable Diffusion Lite",
+    "description": "Optimized text-to-image generator. Runs 3x faster than standard SD while maintaining 90% quality. Supports negative prompting, ControlNet, and LoRA fine-tuning out of the box.",
+    "category": "Generative AI",
+    "ipfsHash": "QmZfFGL2U1qS6FfGL2U1qS6FfGL2U1qS6FfGL2U1qS6",
     "price": 0.08,
     "owner": {
-      "id": "demo-owner-3",
-      "username": "VisionTech",
-      "email": "vision@demo.com"
+      "id": "u3",
+      "username": "PixelMaster",
+      "email": "art@pixel.io"
     },
-    "txHash": null,
-    "contractModelId": null,
-    "purchases": [],
-    "createdAt": "2024-01-20T09:15:00.000Z",
-    "downloads": 215,
+    "downloads": 2100,
     "rating": "4.9",
+    "createdAt": "2024-03-05T09:15:00Z",
+    "tags": [
+      "Diffusion",
+      "Art",
+      "Fast"
+    ],
+    "benchmarks": {
+      "fid": 15.2,
+      "latency": 850,
+      "clip_score": 0.82
+    },
+    "architecture": "Latent Diffusion",
+    "license": "Apache-2.0",
+    "inputTypes": [
+      "Text"
+    ],
+    "outputTypes": [
+      "Image"
+    ],
+    "contextWindow": 77,
+    "pricePerCall": 0.002,
+    "purchases": []
+  },
+  {
+    "verificationStatus": "legacy",
+    "verificationScore": 0,
+    "modelHash": null,
+    "framework": "Unknown",
+    "modelFormat": "Unknown",
+    "verificationChecks": null,
+    "verificationWarnings": [],
+    "id": "m4",
+    "name": "Mistral-7B Optimized",
+    "description": "Highly efficient 7B parameter language model quantized for edge devices and low-latency applications. Superior reasoning, code generation, and instruction-following capabilities.",
+    "category": "NLP",
+    "ipfsHash": "QmXkK6P1F7rfGj9XmUB8WUGBCeDqcQfxBbrvYnAzDNgU8F",
+    "price": 0.08,
+    "owner": {
+      "id": "u4",
+      "username": "EdgeAI",
+      "email": "contact@edgeai.io"
+    },
+    "downloads": 5400,
+    "rating": "4.9",
+    "createdAt": "2024-04-20T11:00:00Z",
+    "tags": [
+      "LLM",
+      "Optimization",
+      "Mistral"
+    ],
+    "benchmarks": {
+      "latency": "30ms",
+      "accuracy": "92%"
+    },
+    "architecture": "Mistral-7B (INT4 Quantized)",
+    "license": "Apache-2.0",
+    "inputTypes": [
+      "Text"
+    ],
+    "outputTypes": [
+      "Text"
+    ],
+    "contextWindow": 8192,
+    "pricePerCall": 0.0003,
+    "purchases": []
+  },
+  {
+    "verificationStatus": "legacy",
+    "verificationScore": 0,
+    "modelHash": null,
+    "framework": "Unknown",
+    "modelFormat": "Unknown",
+    "verificationChecks": null,
+    "verificationWarnings": [],
+    "id": "m5",
+    "name": "BERT Sentiment Pro",
+    "description": "Enterprise-grade multilingual sentiment analysis trained on 50M+ social posts across 20+ languages. Perfect for social media monitoring, brand intelligence, and product review analysis.",
+    "category": "NLP",
+    "ipfsHash": "QmYlK6P1F7rfGj9XmUB8WUGBCeDqcQfxBbrvYnAzDNgU9G",
+    "price": 0.03,
+    "owner": {
+      "id": "u5",
+      "username": "DataSent",
+      "email": "hello@datasent.com"
+    },
+    "downloads": 3200,
+    "rating": "4.7",
+    "createdAt": "2024-04-15T09:30:00Z",
+    "tags": [
+      "NLP",
+      "Multilingual",
+      "Enterprise"
+    ],
+    "benchmarks": {
+      "accuracy": "98.5%",
+      "latency": "15ms"
+    },
+    "architecture": "BERT-Large (Multilingual)",
+    "license": "MIT",
+    "inputTypes": [
+      "Text"
+    ],
+    "outputTypes": [
+      "Classification"
+    ],
+    "contextWindow": 512,
+    "pricePerCall": 0.00005,
+    "purchases": []
+  },
+  {
+    "verificationStatus": "legacy",
+    "verificationScore": 0,
+    "modelHash": null,
+    "framework": "Unknown",
+    "modelFormat": "Unknown",
+    "verificationChecks": null,
+    "verificationWarnings": [],
+    "id": "m6",
+    "name": "WaveNet Voice Gen",
+    "description": "State-of-the-art neural text-to-speech engine. Produces human-like audio across 12 voices and 6 accents. Features real-time streaming with sub-200ms first-byte latency.",
+    "category": "Audio",
+    "ipfsHash": "QmZlK6P1F7rfGj9XmUB8WUGBCeDqcQfxBbrvYnAzDNgU0H",
+    "price": 0.15,
+    "owner": {
+      "id": "u6",
+      "username": "AudioLab",
+      "email": "dev@audiolab.ai"
+    },
+    "downloads": 1500,
+    "rating": "4.8",
+    "createdAt": "2024-05-01T14:00:00Z",
+    "tags": [
+      "TTS",
+      "WaveNet",
+      "Neural"
+    ],
+    "benchmarks": {
+      "mos": 4.5,
+      "latency": "200ms"
+    },
+    "architecture": "WaveNet (Autoregressive)",
+    "license": "Commercial",
+    "inputTypes": [
+      "Text"
+    ],
+    "outputTypes": [
+      "Audio"
+    ],
+    "contextWindow": 500,
+    "pricePerCall": 0.001,
+    "purchases": []
+  },
+  {
+    "verificationStatus": "legacy",
+    "verificationScore": 0,
+    "modelHash": null,
+    "framework": "Unknown",
+    "modelFormat": "Unknown",
+    "verificationChecks": null,
+    "verificationWarnings": [],
+    "id": "m7",
+    "name": "YOLOv8 Object Detector",
+    "description": "Real-time object detection and instance segmentation at 120 FPS. Pre-trained on COCO with 80 classes. Ideal for autonomous vehicles, security cameras, and robotics pipelines.",
+    "category": "Computer Vision",
+    "ipfsHash": "QmA1bK7P1F7rfGj9XmUB8WUGBCeDqcQfxBbrvYnAzDNgU1A",
+    "price": 0.06,
+    "owner": {
+      "id": "u7",
+      "username": "RoboVision",
+      "email": "team@robovision.dev"
+    },
+    "downloads": 4750,
+    "rating": "4.9",
+    "createdAt": "2024-05-10T08:00:00Z",
     "tags": [
       "YOLO",
       "Detection",
       "Real-time"
-    ]
+    ],
+    "benchmarks": {
+      "mAP50": 53.9,
+      "fps": 120,
+      "latency": "8ms"
+    },
+    "architecture": "YOLOv8-X",
+    "license": "AGPL-3.0",
+    "inputTypes": [
+      "Image",
+      "Video"
+    ],
+    "outputTypes": [
+      "Bounding Boxes",
+      "Masks"
+    ],
+    "contextWindow": 640,
+    "pricePerCall": 0.0002,
+    "purchases": []
   },
   {
-    "id": "demo-4",
-    "name": "Sentiment Analysis BERT",
-    "description": "BERT-based sentiment analysis model fine-tuned on 500k product reviews. Supports positive/negative/neutral classification with confidence scores.",
-    "category": "NLP",
-    "ipfsHash": "QmDemo4BERTSentimentAnalysisModel",
+    "verificationStatus": "legacy",
+    "verificationScore": 0,
+    "modelHash": null,
+    "framework": "Unknown",
+    "modelFormat": "Unknown",
+    "verificationChecks": null,
+    "verificationWarnings": [],
+    "id": "m8",
+    "name": "FinBERT Alpha Trader",
+    "description": "Financial NLP model fine-tuned on SEC filings, earnings calls, and Bloomberg news. Predicts market sentiment and price movement signals with 74% directional accuracy.",
+    "category": "Finance",
+    "ipfsHash": "QmB2cL8Q2G8sgHk0YnVC9VHHCEeRqcRgyCcswZoAbEoW2B",
+    "price": 0.25,
+    "owner": {
+      "id": "u8",
+      "username": "QuantEdge",
+      "email": "quant@quantedge.finance"
+    },
+    "downloads": 980,
+    "rating": "4.7",
+    "createdAt": "2024-05-18T11:30:00Z",
+    "tags": [
+      "Finance",
+      "Trading",
+      "Sentiment"
+    ],
+    "benchmarks": {
+      "directional_accuracy": "74%",
+      "sharpe_ratio": 2.1,
+      "latency": "50ms"
+    },
+    "architecture": "FinBERT (Domain Fine-tuned)",
+    "license": "Commercial",
+    "inputTypes": [
+      "Text"
+    ],
+    "outputTypes": [
+      "Score",
+      "Signal"
+    ],
+    "contextWindow": 512,
+    "pricePerCall": 0.001,
+    "purchases": []
+  },
+  {
+    "verificationStatus": "legacy",
+    "verificationScore": 0,
+    "modelHash": null,
+    "framework": "Unknown",
+    "modelFormat": "Unknown",
+    "verificationChecks": null,
+    "verificationWarnings": [],
+    "id": "m9",
+    "name": "Whisper Multilingual ASR",
+    "description": "Large-scale automatic speech recognition model supporting 95 languages. Features speaker diarization, punctuation restoration, and noise robustness down to -10dB SNR.",
+    "category": "Audio",
+    "ipfsHash": "QmC3dM9R3H9thIl1ZoWD0WIIDFfrSdhzDdtxApFpX3W3C",
+    "price": 0.04,
+    "owner": {
+      "id": "u9",
+      "username": "SpeechForge",
+      "email": "team@speechforge.io"
+    },
+    "downloads": 6800,
+    "rating": "4.8",
+    "createdAt": "2024-06-01T07:00:00Z",
+    "tags": [
+      "ASR",
+      "Whisper",
+      "Multilingual"
+    ],
+    "benchmarks": {
+      "wer": "3.2%",
+      "rtf": 0.12,
+      "languages": 95
+    },
+    "architecture": "Whisper Large v3",
+    "license": "MIT",
+    "inputTypes": [
+      "Audio"
+    ],
+    "outputTypes": [
+      "Text"
+    ],
+    "contextWindow": 30,
+    "pricePerCall": 0.0002,
+    "purchases": []
+  },
+  {
+    "verificationStatus": "legacy",
+    "verificationScore": 0,
+    "modelHash": null,
+    "framework": "Unknown",
+    "modelFormat": "Unknown",
+    "verificationChecks": null,
+    "verificationWarnings": [],
+    "id": "m10",
+    "name": "TimesFM Forecasting",
+    "description": "Google's foundation model for time-series forecasting. Zero-shot prediction across retail, energy, climate, and IoT domains. Outperforms ARIMA and Prophet by 18% on standard benchmarks.",
+    "category": "Finance",
+    "ipfsHash": "QmD4eN0S4I0uiJm2ApXE1XJJEGgsTeiAeetybQgQY4X4D",
+    "price": 0.18,
+    "owner": {
+      "id": "u10",
+      "username": "ForecastAI",
+      "email": "hello@forecastai.co"
+    },
+    "downloads": 2300,
+    "rating": "4.6",
+    "createdAt": "2024-06-15T10:00:00Z",
+    "tags": [
+      "Time-Series",
+      "Forecasting",
+      "Zero-shot"
+    ],
+    "benchmarks": {
+      "mae_improvement": "18%",
+      "latency": "60ms",
+      "context_length": 512
+    },
+    "architecture": "PatchTST (Transformer)",
+    "license": "Apache-2.0",
+    "inputTypes": [
+      "Time-Series"
+    ],
+    "outputTypes": [
+      "Forecast"
+    ],
+    "contextWindow": 512,
+    "pricePerCall": 0.0008,
+    "purchases": []
+  },
+  {
+    "verificationStatus": "legacy",
+    "verificationScore": 0,
+    "modelHash": null,
+    "framework": "Unknown",
+    "modelFormat": "Unknown",
+    "verificationChecks": null,
+    "verificationWarnings": [],
+    "id": "m11",
+    "name": "DALL-E Style Portrait Gen",
+    "description": "Generates stunning photorealistic and artistic portraits from text prompts. Supports style transfer, face-consistent multi-image generation, and inpainting. 1024×1024 output.",
+    "category": "Generative AI",
+    "ipfsHash": "QmE5fO1T5J1vjKn3BqYF2YKKFhhTfjBffuzCrHhRZ5Y5E",
+    "price": 0.1,
+    "owner": {
+      "id": "u11",
+      "username": "ArtEngine",
+      "email": "create@artengine.ai"
+    },
+    "downloads": 8900,
+    "rating": "4.9",
+    "createdAt": "2024-07-01T12:00:00Z",
+    "tags": [
+      "Portrait",
+      "Photorealistic",
+      "DALL-E"
+    ],
+    "benchmarks": {
+      "fid": 8.4,
+      "clip_score": 0.91,
+      "resolution": "1024x1024"
+    },
+    "architecture": "Diffusion Transformer (DiT)",
+    "license": "Commercial",
+    "inputTypes": [
+      "Text",
+      "Image"
+    ],
+    "outputTypes": [
+      "Image"
+    ],
+    "contextWindow": 128,
+    "pricePerCall": 0.005,
+    "purchases": []
+  },
+  {
+    "verificationStatus": "legacy",
+    "verificationScore": 0,
+    "modelHash": null,
+    "framework": "Unknown",
+    "modelFormat": "Unknown",
+    "verificationChecks": null,
+    "verificationWarnings": [],
+    "id": "m12",
+    "name": "MusicGen Composer",
+    "description": "AI music generation model that creates original royalty-free tracks from text descriptions. Supports genre, tempo, instrumentation control and produces stereo 44.1kHz audio up to 30 seconds.",
+    "category": "Audio",
+    "ipfsHash": "QmF6gP2U6K2wkLo4CrZG3ZLLGiiUgkCggvzDsiIaS6Z6F",
+    "price": 0.07,
+    "owner": {
+      "id": "u12",
+      "username": "SoundMind",
+      "email": "music@soundmind.ai"
+    },
+    "downloads": 3400,
+    "rating": "4.7",
+    "createdAt": "2024-07-20T15:00:00Z",
+    "tags": [
+      "Music",
+      "Generation",
+      "Royalty-free"
+    ],
+    "benchmarks": {
+      "fad": 4.2,
+      "latency": "3s",
+      "duration": "30s"
+    },
+    "architecture": "MusicGen-Large",
+    "license": "CC-BY-NC",
+    "inputTypes": [
+      "Text"
+    ],
+    "outputTypes": [
+      "Audio"
+    ],
+    "contextWindow": 256,
+    "pricePerCall": 0.003,
+    "purchases": []
+  },
+  {
+    "verificationStatus": "legacy",
+    "verificationScore": 0,
+    "modelHash": null,
+    "framework": "Unknown",
+    "modelFormat": "Unknown",
+    "verificationChecks": null,
+    "verificationWarnings": [],
+    "id": "m13",
+    "name": "CodeLlama DevAssist",
+    "description": "Code generation and completion model supporting 20+ programming languages. Fine-tuned on GitHub, Stack Overflow, and curated open-source repos. Excels at bug fixing, refactoring, and unit test generation.",
+    "category": "General",
+    "ipfsHash": "QmG7hQ3V7L3xlMp5DsAH4AMMHjjVhlDhhwAEtJbT7A7G",
     "price": 0,
     "owner": {
-      "id": "demo-owner-4",
-      "username": "NLPOpen",
-      "email": "open@demo.com"
+      "id": "u13",
+      "username": "DevHive",
+      "email": "open@devhive.dev"
     },
-    "txHash": null,
-    "contractModelId": null,
-    "purchases": [],
-    "createdAt": "2024-01-25T16:00:00.000Z",
-    "downloads": 501,
-    "rating": "4.7",
+    "downloads": 12400,
+    "rating": "4.8",
+    "createdAt": "2024-08-01T09:00:00Z",
     "tags": [
-      "BERT",
-      "Sentiment",
+      "Code",
+      "Open-source",
       "Free"
-    ]
-  },
-  {
-    "id": "demo-5",
-    "name": "Stable Diffusion v1.5 Lite",
-    "description": "Lightweight version of Stable Diffusion optimized for consumer GPUs. Generates 512x512 images in under 10 seconds.",
-    "category": "Generative AI",
-    "ipfsHash": "QmDemo5StableDiffusionLiteModel",
-    "price": 0.15,
-    "owner": {
-      "id": "demo-owner-5",
-      "username": "GenAI_Studio",
-      "email": "studio@demo.com"
+    ],
+    "benchmarks": {
+      "humaneval": "62.3%",
+      "latency": "40ms",
+      "languages": 20
     },
-    "txHash": null,
-    "contractModelId": null,
-    "purchases": [],
-    "createdAt": "2024-02-01T11:00:00.000Z",
-    "downloads": 330,
-    "rating": "4.5",
-    "tags": [
-      "Diffusion",
-      "Image Generation",
-      "Art"
-    ]
+    "architecture": "CodeLlama-34B",
+    "license": "MIT",
+    "inputTypes": [
+      "Text",
+      "Code"
+    ],
+    "outputTypes": [
+      "Code"
+    ],
+    "contextWindow": 16384,
+    "pricePerCall": 0,
+    "purchases": []
   },
   {
-    "id": "demo-6",
-    "name": "Time Series Forecasting LSTM",
-    "description": "LSTM-based model for multivariate time series forecasting. Trained on financial data. Supports up to 30-day horizon prediction.",
+    "verificationStatus": "legacy",
+    "verificationScore": 0,
+    "modelHash": null,
+    "framework": "Unknown",
+    "modelFormat": "Unknown",
+    "verificationChecks": null,
+    "verificationWarnings": [],
+    "id": "m14",
+    "name": "MedSAM Segmentation",
+    "description": "Medical image segmentation model trained on 1M+ CT, MRI, and X-ray scans. Precisely segments tumors, organs, and lesions. FDA-audit-ready inference logs included.",
+    "category": "Computer Vision",
+    "ipfsHash": "QmH8iR4W8M4ymNq6EtBI5BNNIkkWimEiixa FuKcU8B8H",
+    "price": 0.2,
+    "owner": {
+      "id": "u14",
+      "username": "MedTechAI",
+      "email": "research@medtechai.com"
+    },
+    "downloads": 670,
+    "rating": "4.9",
+    "createdAt": "2024-08-15T11:00:00Z",
+    "tags": [
+      "Medical",
+      "Segmentation",
+      "FDA-ready"
+    ],
+    "benchmarks": {
+      "dice_score": 0.94,
+      "latency": "300ms",
+      "modalities": 3
+    },
+    "architecture": "SAM (Segment Anything Model)",
+    "license": "Commercial",
+    "inputTypes": [
+      "Image"
+    ],
+    "outputTypes": [
+      "Segmentation Mask"
+    ],
+    "contextWindow": 1024,
+    "pricePerCall": 0.005,
+    "purchases": []
+  },
+  {
+    "verificationStatus": "legacy",
+    "verificationScore": 0,
+    "modelHash": null,
+    "framework": "Unknown",
+    "modelFormat": "Unknown",
+    "verificationChecks": null,
+    "verificationWarnings": [],
+    "id": "m15",
+    "name": "RiskShield Fraud Detector",
+    "description": "Real-time transaction fraud detection with sub-10ms inference. Trained on 500M anonymized transactions. Reduces false positives by 60% compared to rule-based systems.",
     "category": "Finance",
-    "ipfsHash": "QmDemo6LSTMTimeSeriesModel",
-    "price": 0.12,
+    "ipfsHash": "QmI9jS5X9N5znOr7FuCJ6COOJllXjnFjjybGvLd9C9I",
+    "price": 0.3,
     "owner": {
-      "id": "demo-owner-6",
-      "username": "QuantML",
-      "email": "quant@demo.com"
+      "id": "u15",
+      "username": "ShieldTech",
+      "email": "security@shieldtech.io"
     },
-    "txHash": null,
-    "contractModelId": null,
-    "purchases": [],
-    "createdAt": "2024-02-05T08:00:00.000Z",
-    "downloads": 78,
-    "rating": "4.3",
+    "downloads": 1100,
+    "rating": "4.8",
+    "createdAt": "2024-09-01T08:00:00Z",
     "tags": [
-      "LSTM",
-      "Finance",
-      "Forecasting"
-    ]
+      "Fraud",
+      "Real-time",
+      "FinTech"
+    ],
+    "benchmarks": {
+      "auc_roc": 0.998,
+      "latency": "8ms",
+      "false_positive_reduction": "60%"
+    },
+    "architecture": "XGBoost + LSTM Ensemble",
+    "license": "Commercial",
+    "inputTypes": [
+      "Tabular"
+    ],
+    "outputTypes": [
+      "Score",
+      "Classification"
+    ],
+    "contextWindow": 128,
+    "pricePerCall": 0.0001,
+    "purchases": []
   },
   {
-    "id": "1777873451140",
-    "name": "sdfdsfdf",
-    "description": "rwrwerr",
+    "verificationStatus": "legacy",
+    "verificationScore": 0,
+    "modelHash": null,
+    "framework": "Unknown",
+    "modelFormat": "Unknown",
+    "verificationChecks": null,
+    "verificationWarnings": [],
+    "id": "1778134426503",
+    "name": "myproject",
+    "description": "just for demo",
     "category": "General",
-    "ipfsHash": "QmMwEpEuputaMFppHSHipmxSKf4bRy1KKAqaGucyisVdP",
+    "ipfsHash": "Qm3STzcck15Vdk7G6LXrXxaAPQywGc5TZkcHq1xs5hHHj",
     "price": 0.05,
     "owner": {
-      "id": "1777624233966",
+      "id": "1778129976980",
       "username": "Suraj",
-      "email": "qqqwww5556678@gmail.com"
+      "email": "random123@gmail.com"
     },
     "txHash": null,
     "contractModelId": null,
-    "purchases": [
-      "1777873522764"
-    ],
-    "createdAt": "2026-05-04T05:44:11.140Z",
-    "downloads": 1,
-    "rating": "4.9",
+    "purchases": [],
+    "createdAt": "2026-05-07T06:13:46.503Z",
+    "downloads": 0,
+    "rating": "4.6",
     "tags": [
       "html"
     ]
+  },
+  {
+    "verificationStatus": "legacy",
+    "verificationScore": 0,
+    "modelHash": null,
+    "framework": "Unknown",
+    "modelFormat": "Unknown",
+    "verificationChecks": null,
+    "verificationWarnings": [],
+    "id": "1778135768577",
+    "name": "new",
+    "description": "simple html",
+    "category": "General",
+    "ipfsHash": "QmqscXYrF7rfGj9XmUB8WUGBCeDqcQfxBbrvYnAzDNgU7E",
+    "price": 0.05,
+    "owner": {
+      "id": "1778129976980",
+      "username": "Suraj",
+      "email": "random123@gmail.com"
+    },
+    "txHash": null,
+    "contractModelId": null,
+    "purchases": [],
+    "createdAt": "2026-05-07T06:36:08.577Z",
+    "downloads": 0,
+    "rating": "3.9",
+    "tags": [
+      "html"
+    ]
+  },
+  {
+    "verificationStatus": "legacy",
+    "verificationScore": 0,
+    "modelHash": null,
+    "framework": "Unknown",
+    "modelFormat": "Unknown",
+    "verificationChecks": null,
+    "verificationWarnings": [],
+    "id": "1778136443765",
+    "name": "newww",
+    "description": "for demo 1",
+    "category": "General",
+    "ipfsHash": "QmbddQjxpdDKqw4tds88Wj3NRnGGVggs1Unjy98i8aBd2w",
+    "price": 0.05,
+    "owner": {
+      "id": "1778129976980",
+      "username": "Suraj",
+      "email": "random123@gmail.com"
+    },
+    "txHash": null,
+    "contractModelId": null,
+    "purchases": [],
+    "createdAt": "2026-05-07T06:47:23.765Z",
+    "downloads": 0,
+    "rating": "4.3",
+    "tags": [
+      "html"
+    ]
+  },
+  {
+    "verificationStatus": "legacy",
+    "verificationScore": 0,
+    "modelHash": null,
+    "framework": "Unknown",
+    "modelFormat": "Unknown",
+    "verificationChecks": null,
+    "verificationWarnings": [],
+    "id": "1778136822453",
+    "name": "new1",
+    "description": "new1",
+    "category": "General",
+    "ipfsHash": "QmxThapiUM3C3NEQZjQusM8ExRFfSGKthYPCGGseBWZnK7",
+    "price": 0.05,
+    "owner": {
+      "id": "1778129976980",
+      "username": "Suraj",
+      "email": "random123@gmail.com"
+    },
+    "txHash": null,
+    "contractModelId": null,
+    "purchases": [],
+    "createdAt": "2026-05-07T06:53:42.453Z",
+    "downloads": 0,
+    "rating": "4.1",
+    "tags": [
+      "html"
+    ]
+  },
+  {
+    "verificationStatus": "legacy",
+    "verificationScore": 0,
+    "modelHash": null,
+    "framework": "Unknown",
+    "modelFormat": "Unknown",
+    "verificationChecks": null,
+    "verificationWarnings": [],
+    "id": "1778137299148",
+    "name": "myproject5",
+    "description": "for demo",
+    "category": "General",
+    "ipfsHash": "Qmiimv6dQxrQFwzNDB5T2hqv6CW6Dhma52vaGYJiRcF8f",
+    "price": 0.05,
+    "owner": {
+      "id": "1778129976980",
+      "username": "Suraj",
+      "email": "random123@gmail.com"
+    },
+    "txHash": null,
+    "contractModelId": null,
+    "purchases": [],
+    "createdAt": "2026-05-07T07:01:39.148Z",
+    "downloads": 0,
+    "rating": "3.6",
+    "tags": []
+  },
+  {
+    "verificationStatus": "legacy",
+    "verificationScore": 0,
+    "modelHash": null,
+    "framework": "Unknown",
+    "modelFormat": "Unknown",
+    "verificationChecks": null,
+    "verificationWarnings": [],
+    "id": "1778138076883",
+    "name": "forfreestyle22",
+    "description": "large value",
+    "category": "General",
+    "ipfsHash": "Qm4xkD7NEsFdHAfVHQ9tvGtDm9RtAASg759jfZkiAfWRT",
+    "price": 0.05,
+    "owner": {
+      "id": "1778129976980",
+      "username": "Suraj",
+      "email": "random123@gmail.com"
+    },
+    "txHash": null,
+    "contractModelId": null,
+    "purchases": [],
+    "createdAt": "2026-05-07T07:14:36.884Z",
+    "downloads": 0,
+    "rating": "3.6",
+    "tags": []
+  },
+  {
+    "verificationStatus": "legacy",
+    "verificationScore": 0,
+    "modelHash": null,
+    "framework": "Unknown",
+    "modelFormat": "Unknown",
+    "verificationChecks": null,
+    "verificationWarnings": [],
+    "id": "1778139032852",
+    "name": "123ed",
+    "description": "html",
+    "category": "General",
+    "ipfsHash": "QmcmU6kQ6Tpgy7HW6VANkNnTUXMxbMYWirxDPJZZF844Y",
+    "price": 1,
+    "owner": {
+      "id": "1778138613698",
+      "username": "1234555",
+      "email": "123@123"
+    },
+    "txHash": null,
+    "contractModelId": null,
+    "purchases": [],
+    "createdAt": "2026-05-07T07:30:32.852Z",
+    "downloads": 0,
+    "rating": "4.3",
+    "tags": [
+      "html"
+    ]
+  },
+  {
+    "verificationStatus": "legacy",
+    "verificationScore": 0,
+    "modelHash": null,
+    "framework": "Unknown",
+    "modelFormat": "Unknown",
+    "verificationChecks": null,
+    "verificationWarnings": [],
+    "id": "1778139726726",
+    "name": "new2233",
+    "description": "html file foer demo",
+    "category": "General",
+    "ipfsHash": "Qm8dnbt9xfHiWejEkXAQ1FN3sfzv1YLzwSCTKgMHpX1y9",
+    "price": 1,
+    "owner": {
+      "id": "1778138613698",
+      "username": "1234555",
+      "email": "123@123"
+    },
+    "txHash": null,
+    "contractModelId": null,
+    "purchases": [],
+    "createdAt": "2026-05-07T07:42:06.726Z",
+    "downloads": 0,
+    "rating": "4.7",
+    "tags": []
+  },
+  {
+    "verificationStatus": "legacy",
+    "verificationScore": 0,
+    "modelHash": null,
+    "framework": "Unknown",
+    "modelFormat": "Unknown",
+    "verificationChecks": null,
+    "verificationWarnings": [],
+    "id": "1778218273210",
+    "name": "tht5h5h5",
+    "description": "rggtgttr",
+    "category": "General",
+    "ipfsHash": "QmB5y59tznNLnQyMUV1AYLWJpna1EWXrHPVwbTqHgGT4uv",
+    "price": 0.05,
+    "owner": {
+      "id": "1778217997652",
+      "username": "ss12313233",
+      "email": "asas123@gmail.com"
+    },
+    "txHash": null,
+    "contractModelId": null,
+    "purchases": [],
+    "createdAt": "2026-05-08T05:31:13.210Z",
+    "downloads": 0,
+    "rating": "4.0",
+    "tags": []
+  },
+  {
+    "verificationStatus": "legacy",
+    "verificationScore": 0,
+    "modelHash": null,
+    "framework": "Unknown",
+    "modelFormat": "Unknown",
+    "verificationChecks": null,
+    "verificationWarnings": [],
+    "id": "1778218498728",
+    "name": "stringdemo",
+    "description": "string demo",
+    "category": "General",
+    "ipfsHash": "QmQ6VdGJLWF4wYz3fpZZaLe854LkpYDxR3Y7unYDqnzL",
+    "price": 0.055,
+    "owner": {
+      "id": "1778217997652",
+      "username": "ss12313233",
+      "email": "asas123@gmail.com"
+    },
+    "txHash": null,
+    "contractModelId": null,
+    "purchases": [],
+    "createdAt": "2026-05-08T05:34:58.729Z",
+    "downloads": 0,
+    "rating": "4.0",
+    "tags": []
   }
 ]

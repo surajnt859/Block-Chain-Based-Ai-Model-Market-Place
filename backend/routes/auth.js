@@ -1,20 +1,10 @@
 const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
-const fs = require("fs");
-const path = require("path");
+
+const User = require("../models/User");
 
 const router = express.Router();
-const USERS_FILE = path.join(__dirname, "../data/users.json");
-
-const readUsers = () => {
-  if (!fs.existsSync(USERS_FILE)) return [];
-  return JSON.parse(fs.readFileSync(USERS_FILE, "utf8"));
-};
-
-const writeUsers = (users) => {
-  fs.writeFileSync(USERS_FILE, JSON.stringify(users, null, 2));
-};
 
 // POST /api/auth/register
 router.post("/register", async (req, res) => {
@@ -24,23 +14,39 @@ router.post("/register", async (req, res) => {
       return res.status(400).json({ error: "Username, email, and password are required." });
     }
 
-    const users = readUsers();
-    if (users.find((u) => u.email === email)) {
+    // Username must contain at least one letter
+    if (!/[a-zA-Z]/.test(username)) {
+      return res.status(400).json({ error: "Username must contain at least one letter (cannot be only numbers)." });
+    }
+
+    // Email must be a Gmail address with at least one letter in the local part
+    if (!email.toLowerCase().endsWith("@gmail.com")) {
+      return res.status(400).json({ error: "Email must be a valid Gmail address (e.g. yourname@gmail.com)." });
+    }
+    const localPart = email.split("@")[0];
+    if (!/[a-zA-Z]/.test(localPart)) {
+      return res.status(400).json({ error: "Email local part must contain letters, not only numbers." });
+    }
+
+    // Check if email already exists
+    const existingUser = await User.findOne({ email });
+    if (existingUser) {
       return res.status(409).json({ error: "Email already registered." });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
-    const newUser = {
+    const newUser = new User({
       id: Date.now().toString(),
       username,
       email,
-      password: hashedPassword,
+      passwordHash: hashedPassword,
       walletAddress: walletAddress || null,
-      createdAt: new Date().toISOString(),
-    };
+      role: "buyer",
+      isSellerVerified: false,
+      createdAt: new Date(),
+    });
 
-    users.push(newUser);
-    writeUsers(users);
+    await newUser.save();
 
     const token = jwt.sign(
       { id: newUser.id, username, email },
@@ -54,6 +60,7 @@ router.post("/register", async (req, res) => {
       user: { id: newUser.id, username, email, walletAddress: newUser.walletAddress },
     });
   } catch (err) {
+    console.error("Registration error:", err.message);
     res.status(500).json({ error: "Server error during registration." });
   }
 });
@@ -66,11 +73,19 @@ router.post("/login", async (req, res) => {
       return res.status(400).json({ error: "Email and password are required." });
     }
 
-    const users = readUsers();
-    const user = users.find((u) => u.email === email);
+    // Email must be a Gmail address with at least one letter in the local part
+    if (!email.toLowerCase().endsWith("@gmail.com")) {
+      return res.status(400).json({ error: "Email must be a valid Gmail address (e.g. yourname@gmail.com)." });
+    }
+    const localPart = email.split("@")[0];
+    if (!/[a-zA-Z]/.test(localPart)) {
+      return res.status(400).json({ error: "Email local part must contain letters, not only numbers." });
+    }
+
+    const user = await User.findOne({ email });
     if (!user) return res.status(401).json({ error: "Invalid credentials." });
 
-    const isValid = await bcrypt.compare(password, user.password);
+    const isValid = await bcrypt.compare(password, user.passwordHash);
     if (!isValid) return res.status(401).json({ error: "Invalid credentials." });
 
     const token = jwt.sign(
@@ -85,6 +100,7 @@ router.post("/login", async (req, res) => {
       user: { id: user.id, username: user.username, email: user.email, walletAddress: user.walletAddress },
     });
   } catch (err) {
+    console.error("Login error:", err.message);
     res.status(500).json({ error: "Server error during login." });
   }
 });

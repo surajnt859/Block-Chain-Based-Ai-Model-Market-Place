@@ -28,14 +28,19 @@ export default function Navbar() {
       <div className={styles.inner}>
         {/* Logo */}
         <Link to="/" className={styles.logo}>
-          <span className={styles.logoIcon}>⛓️</span>
-          <span>AI<span className={styles.logoAccent}>ModelChain</span></span>
+          <span className={styles.logoIcon}>⬡</span>
+          <span>Neural<span className={styles.logoAccent}>Chain</span></span>
         </Link>
 
         {/* Desktop Links */}
         <ul className={styles.links}>
           <li><Link to="/marketplace" className={`${styles.link} ${isActive("/marketplace") ? styles.active : ""}`}>Marketplace</Link></li>
-          {user && <li><Link to="/upload" className={`${styles.link} ${isActive("/upload") ? styles.active : ""}`}>Upload Model</Link></li>}
+          <li><Link to="/compare" className={`${styles.link} ${isActive("/compare") ? styles.active : ""}`}>Compare</Link></li>
+          <li><Link to="/leaderboard" className={`${styles.link} ${isActive("/leaderboard") ? styles.active : ""}`}>Leaderboard</Link></li>
+          {user && <li><Link to="/dashboard" className={`${styles.link} ${isActive("/dashboard") ? styles.active : ""}`}>Dashboard</Link></li>}
+          {user && <li><Link to="/wallet" className={`${styles.link} ${isActive("/wallet") ? styles.active : ""}`}>Wallet</Link></li>}
+          {user && <li><Link to="/upload" className={`${styles.link} ${isActive("/upload") ? styles.active : ""}`}>Studio</Link></li>}
+          {user && <li><Link to="/governance" className={`${styles.link} ${isActive("/governance") ? styles.active : ""}`}>DAO</Link></li>}
         </ul>
 
         {/* Right Section */}
@@ -78,7 +83,11 @@ export default function Navbar() {
       {menuOpen && (
         <div className={styles.mobileMenu}>
           <Link to="/marketplace" className={styles.mobileLink}>🛒 Marketplace</Link>
-          {user && <Link to="/upload" className={styles.mobileLink}>⬆️ Upload Model</Link>}
+          <Link to="/compare" className={styles.mobileLink}>⚖️ Compare</Link>
+          <Link to="/leaderboard" className={styles.mobileLink}>🏆 Leaderboard</Link>
+          {user && <Link to="/dashboard" className={styles.mobileLink}>📊 Dashboard</Link>}
+          {user && <Link to="/upload" className={styles.mobileLink}>⬆️ Studio</Link>}
+          {user && <Link to="/governance" className={styles.mobileLink}>🏛️ DAO</Link>}
           {!user && <Link to="/login" className={styles.mobileLink}>🔐 Login</Link>}
           {!user && <Link to="/register" className={styles.mobileLink}>✨ Sign Up</Link>}
           {user && <button className={styles.mobileLink} onClick={handleLogout}>🚪 Logout</button>}

@@ -1,10 +1,41 @@
-.header { margin-bottom: 32px; }
+.header {
+  margin-bottom: 2rem;
+}
 
-.filters {
+.mainContent {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 2rem;
+}
+
+.sidebar {
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+}
+
+.filterGroup {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.filterGroup:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.content {
   display: flex;
-  gap: 16px;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.toolbar {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
 }
 
 .searchWrap {
@@ -12,6 +43,7 @@
   min-width: 200px;
   position: relative;
 }
+
 .searchIcon {
   position: absolute;
   left: 14px;
@@ -20,6 +52,7 @@
   font-size: 1rem;
   pointer-events: none;
 }
+
 .searchInput {
   width: 100%;
   background: var(--card);
@@ -31,12 +64,16 @@
   font-family: var(--font);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
+
 .searchInput:focus {
   outline: none;
   border-color: var(--purple);
-  box-shadow: 0 0 0 3px rgba(124,58,237,0.15);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
 }
-.searchInput::placeholder { color: var(--text3); }
+
+.searchInput::placeholder {
+  color: var(--text3);
+}
 
 .select {
   background: var(--card);
@@ -50,17 +87,25 @@
   transition: border-color 0.2s;
   min-width: 180px;
 }
-.select:focus { outline: none; border-color: var(--purple); }
-.select option { background: var(--bg2); }
+
+.select:focus {
+  outline: none;
+  border-color: var(--purple);
+}
+
+.select option {
+  background: var(--bg2);
+}
 
 .categories {
   display: flex;
-  gap: 8px;
+  gap: 0.5rem;
   flex-wrap: wrap;
-  margin-bottom: 32px;
+  margin-bottom: 2rem;
 }
+
 .catBtn {
-  padding: 8px 18px;
+  padding: 0.5rem 1.125rem;
   border-radius: 100px;
   border: 1px solid var(--border);
   background: var(--card);
@@ -70,7 +115,12 @@
   cursor: pointer;
   transition: all 0.2s;
 }
-.catBtn:hover { border-color: var(--purple); color: var(--purple-light); }
+
+.catBtn:hover {
+  border-color: var(--purple);
+  color: var(--purple-light);
+}
+
 .catActive {
   background: var(--purple-dim) !important;
   border-color: var(--purple) !important;
@@ -79,8 +129,8 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
 }
 
 /* Skeleton Loaders */
@@ -102,10 +152,10 @@
 }
 
 .skeletonContent {
-  padding: 20px;
+  padding: 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 1rem;
   flex: 1;
 }
 
@@ -116,18 +166,80 @@
   animation: shimmer 1.5s infinite linear;
 }
 
-.skeletonLine.short { width: 40%; }
-.skeletonLine.medium { width: 70%; }
-.skeletonLine.title { height: 24px; width: 80%; }
-.skeletonLine.badge { height: 24px; width: 60px; border-radius: 100px; }
+.skeletonLine.short {
+  width: 40%;
+}
+
+.skeletonLine.medium {
+  width: 70%;
+}
+
+.skeletonLine.title {
+  height: 24px;
+  width: 80%;
+}
+
+.skeletonLine.badge {
+  height: 24px;
+  width: 60px;
+  border-radius: 100px;
+}
 
 @keyframes shimmer {
-  0% { background-color: rgba(255, 255, 255, 0.03); }
-  50% { background-color: rgba(255, 255, 255, 0.08); }
-  100% { background-color: rgba(255, 255, 255, 0.03); }
+  0% {
+    background-color: rgba(255, 255, 255, 0.03);
+  }
+  50% {
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+  100% {
+    background-color: rgba(255, 255, 255, 0.03);
+  }
 }
 
-@media (max-width: 600px) {
-  .grid { grid-template-columns: 1fr; }
-  .filters { flex-direction: column; }
+@media (max-width: 1024px) {
+  .mainContent {
+    grid-template-columns: 220px 1fr;
+    gap: 1.5rem;
+  }
+
+  .sidebar {
+    top: 90px;
+  }
 }
+
+@media (max-width: 768px) {
+  .mainContent {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: relative;
+    top: 0;
+    margin-bottom: 1rem;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .searchWrap {
+    flex: 1;
+  }
+
+  .select {
+    width: 100%;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .categories {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.5rem;
+  }
+}
+

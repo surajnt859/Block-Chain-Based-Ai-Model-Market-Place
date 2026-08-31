@@ -1,6 +1,57 @@
 {
-  "contractName": "ModelMarketplace",
+  "address": "0x610178dA211FEF7D417bC0e6FeD39F05609AD788",
   "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address payable",
+          "name": "_platform",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "_licenseNFT",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "_neuralToken",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "ReentrancyGuardReentrantCall",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "modelId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "buyer",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "LicenseMinted",
+      "type": "event"
+    },
     {
       "anonymous": false,
       "inputs": [
@@ -70,6 +121,70 @@
       "type": "event"
     },
     {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "modelId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "buyer",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "tokenAmount",
+          "type": "uint256"
+        }
+      ],
+      "name": "NeuralPurchase",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "BPS_DENOMINATOR",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "CREATOR_ROYALTY_BPS",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "NEURAL_PER_ETH",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
       "inputs": [
         {
           "internalType": "uint256",
@@ -80,6 +195,19 @@
       "name": "buyModel",
       "outputs": [],
       "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_modelId",
+          "type": "uint256"
+        }
+      ],
+      "name": "buyModelWithNeural",
+      "outputs": [],
+      "stateMutability": "nonpayable",
       "type": "function"
     },
     {
@@ -160,6 +288,21 @@
           "type": "string"
         },
         {
+          "internalType": "string",
+          "name": "modelHash",
+          "type": "string"
+        },
+        {
+          "internalType": "string",
+          "name": "verificationStatus",
+          "type": "string"
+        },
+        {
+          "internalType": "uint256",
+          "name": "verificationScore",
+          "type": "uint256"
+        },
+        {
           "internalType": "uint256",
           "name": "price",
           "type": "uint256"
@@ -186,6 +329,19 @@
           "internalType": "uint256",
           "name": "",
           "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "licenseNFT",
+      "outputs": [
+        {
+          "internalType": "contract ModelNFT",
+          "name": "",
+          "type": "address"
         }
       ],
       "stateMutability": "view",
@@ -245,6 +401,21 @@
           "type": "string"
         },
         {
+          "internalType": "string",
+          "name": "modelHash",
+          "type": "string"
+        },
+        {
+          "internalType": "string",
+          "name": "verificationStatus",
+          "type": "string"
+        },
+        {
+          "internalType": "uint256",
+          "name": "verificationScore",
+          "type": "uint256"
+        },
+        {
           "internalType": "uint256",
           "name": "price",
           "type": "uint256"
@@ -258,6 +429,32 @@
           "internalType": "uint256",
           "name": "createdAt",
           "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "neuralToken",
+      "outputs": [
+        {
+          "internalType": "contract IERC20",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "platform",
+      "outputs": [
+        {
+          "internalType": "address payable",
+          "name": "",
+          "type": "address"
         }
       ],
       "stateMutability": "view",
@@ -286,6 +483,21 @@
           "type": "string"
         },
         {
+          "internalType": "string",
+          "name": "_modelHash",
+          "type": "string"
+        },
+        {
+          "internalType": "string",
+          "name": "_verificationStatus",
+          "type": "string"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_verificationScore",
+          "type": "uint256"
+        },
+        {
           "internalType": "uint256",
           "name": "_price",
           "type": "uint256"
@@ -302,5 +514,7 @@
       "stateMutability": "nonpayable",
       "type": "function"
     }
-  ]
+  ],
+  "network": "localhost",
+  "deployedAt": "2026-08-26T08:33:35.581Z"
 }
